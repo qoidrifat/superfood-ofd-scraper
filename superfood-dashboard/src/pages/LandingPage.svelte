@@ -302,13 +302,9 @@
         <p class="text-sm font-semibold uppercase tracking-wider text-surface-400">Supported Platforms</p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-6">
           {#each platforms as platform}
-            <div class="flex items-center gap-4 rounded-2xl border {platform.border} bg-white px-6 py-4 shadow-card transition-all duration-200 hover:shadow-card-hover">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2">
+            <div class="flex items-center justify-center rounded-2xl border {platform.border} bg-white p-5 shadow-card transition-all duration-200 hover:shadow-card-hover">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-white p-2">
                 <img src={platform.logo} alt="{platform.name}" class="h-full w-full object-contain" on:error={(e) => e.target.style.display='none'} />
-              </div>
-              <div>
-                <h3 class="text-base font-semibold text-surface-900">{platform.name}</h3>
-                <p class="text-xs text-surface-400">Menu & promotion data</p>
               </div>
             </div>
           {/each}
