@@ -1,0 +1,33 @@
+v1.0.0 — SuperFood OFD Scraper: Enterprise Data Acquisition Platform
+
+Core Features:
+- Four-tier data acquisition strategy (Public/Mobile/Merchant/API)
+- Merchant Portal Integration (Tier 3): GoBiz, GrabMerchant, Shopee Seller
+- Credential Vault with Fernet encryption + TOTP support
+- Circuit breaker pattern per-platform failure isolation
+- Raw payload archive to S3 for debugging and replay
+- Prometheus metrics + Grafana dashboard
+
+Backend:
+- FastAPI with API key authentication + slowapi rate limiting
+- PostgreSQL + Redis + Celery task queue
+- Alembic migrations (initial schema, merchant accounts, indexes, TOTP)
+- Streaming CSV/JSON export endpoints
+
+Frontend (Svelte 5):
+- Premium SaaS landing page with animated stat counters
+- Analytics Dashboard with Chart.js panels
+- Full data browser with filters, search, pagination, modals
+- Merchant Portal: self-serve onboarding, TOTP, session management
+- Platform Status matrix, skeleton loading, mobile responsive
+
+Scrapers:
+- GrabFood: Playwright with stealth, proxy rotation, exponential backoff
+- Merchant-opt-in: GoBiz, GrabMerchant, Shopee Seller Center
+- Tier 3 Merchant Portal recommended for production
+
+Testing: 48 unit tests passing, 2.7MB real fixture data
+
+Infrastructure: Docker Compose, CI workflow, comprehensive docs
+
+Portfolio Assets: 16 screenshots, WebP thumbnails, GIF demos, 1080p video
