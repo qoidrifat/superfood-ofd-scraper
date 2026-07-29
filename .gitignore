@@ -35,3 +35,8 @@ Thumbs.db
 tmp/
 _finalize.py
 COMMIT_MSG.txt
+
+# AI-generated audit / positioning reports (keep only human-written docs)
+docs/reports/*.md
+portfolio-assets/MERCHANT_PORTAL_DEMO.md
+portfolio-assets/README.md
