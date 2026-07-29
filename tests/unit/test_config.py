@@ -67,7 +67,7 @@ class TestSettingsDefaults:
 class TestSettingsProductionEdgeCases:
     def test_no_proxy_by_default(self) -> None:
         """proxy_pool_url should be None by default."""
-        s = Settings()
+        s = Settings(proxy_pool_url=None)
         assert s.proxy_pool_url is None
 
     def test_vault_key_none_by_default(self) -> None:

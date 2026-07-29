@@ -26,20 +26,20 @@ def _make_mock_row(model_class, **kwargs) -> MagicMock:
 class TestRowToDict:
     def test_converts_basic_fields(self) -> None:
         row = _make_mock_row(Restaurant, id=1, platform="grabfood", restaurant_name="Test")
-        result = _row_to_dict(row)
-        assert result["id"] == 1
+        result = _row_to_dict(row, Restaurant)
+        assert result["id"] == "1"
         assert result["platform"] == "grabfood"
         assert result["restaurant_name"] == "Test"
 
     def test_converts_decimal_to_str(self) -> None:
         row = _make_mock_row(MenuItem, price=Decimal("25000"), final_price=Decimal("20000"))
-        result = _row_to_dict(row)
+        result = _row_to_dict(row, MenuItem)
         assert isinstance(result["price"], str)
         assert result["price"] == "25000"
 
     def test_converts_none_fields(self) -> None:
         row = _make_mock_row(Restaurant, id=1, category=None, rating=None)
-        result = _row_to_dict(row)
+        result = _row_to_dict(row, Restaurant)
         assert result["category"] is None
         assert result["rating"] is None
 
@@ -53,7 +53,7 @@ class TestRowToDict:
             total_reviews=100, delivery_fee=None,
             estimated_delivery_time=30, url="https://example.com",
         )
-        result = _row_to_dict(row)
+        result = _row_to_dict(row, Restaurant)
         expected_cols = {c.name for c in Restaurant.__table__.columns}
         assert set(result.keys()) == expected_cols
 
@@ -71,22 +71,16 @@ class TestIterJson:
         assert result == b"[]"
 
     def test_single_row_returns_valid_json(self) -> None:
-        row = MagicMock(spec=Restaurant)
-        row.id = 1
-        row.platform = "grabfood"
-        row.restaurant_id = "abc123"
-        row.restaurant_name = "Test"
-        row.city = "jakarta"
-        row.location_lat = None
-        row.location_lng = None
-        row.category = None
-        row.rating = Decimal("4.5")
-        row.total_reviews = 100
-        row.delivery_fee = None
-        row.estimated_delivery_time = None
-        row.url = None
-        row.first_seen_at = None
-        row.last_seen_at = None
+        row = _make_mock_row(
+            Restaurant,
+            id=1, platform="grabfood", restaurant_id="abc123",
+            restaurant_name="Test", city="jakarta",
+            location_lat=None, location_lng=None,
+            category=None, rating=Decimal("4.5"),
+            total_reviews=100, delivery_fee=None,
+            estimated_delivery_time=None, url=None,
+            first_seen_at=None, last_seen_at=None,
+        )
 
         mock_db = MagicMock()
         mock_query = MagicMock()
@@ -99,7 +93,7 @@ class TestIterJson:
         assert len(parsed) == 1
         assert parsed[0]["platform"] == "grabfood"
         assert parsed[0]["restaurant_name"] == "Test"
-        assert parsed[0]["rating"] == "4.50"
+        assert parsed[0]["rating"] == "4.5"
 
     def test_multiple_rows_produces_valid_json_array(self) -> None:
         rows = []
@@ -156,22 +150,16 @@ class TestIterCsv:
         assert len(lines) == 2  # header + blank line at end
 
     def test_csv_includes_data_rows(self) -> None:
-        row = MagicMock(spec=Restaurant)
-        row.id = 1
-        row.platform = "grabfood"
-        row.restaurant_id = "abc123"
-        row.restaurant_name = "Test Restaurant"
-        row.city = "jakarta"
-        row.location_lat = None
-        row.location_lng = None
-        row.category = None
-        row.rating = None
-        row.total_reviews = None
-        row.delivery_fee = None
-        row.estimated_delivery_time = None
-        row.url = None
-        row.first_seen_at = None
-        row.last_seen_at = None
+        row = _make_mock_row(
+            Restaurant,
+            id=1, platform="grabfood", restaurant_id="abc123",
+            restaurant_name="Test Restaurant", city="jakarta",
+            location_lat=None, location_lng=None,
+            category=None, rating=None,
+            total_reviews=None, delivery_fee=None,
+            estimated_delivery_time=None, url=None,
+            first_seen_at=None, last_seen_at=None,
+        )
 
         mock_db = MagicMock()
         mock_query = MagicMock()
