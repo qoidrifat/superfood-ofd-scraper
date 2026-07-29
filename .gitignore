@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+htmlcov/
+.coverage
+poetry.lock
+logs/
+debug_output/
+portfolio-assets/.gif_frames/
+*.log
+mock_server.log
+svelte_dev.log
+
+# Node modules (do not commit)
+node_modules/
+
+# Temp / one-off scripts
+generate_demo_video.py
+
+# Vite temp files
+.vite/deps_temp_*/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temp / generated
+tmp/
+_finalize.py
+COMMIT_MSG.txt
