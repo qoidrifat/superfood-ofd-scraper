@@ -136,6 +136,11 @@
     gofood: 'GoFood',
     shopeefood: 'ShopeeFood',
   };
+  const platformLogos = {
+    grabfood: '/logos/grab.svg',
+    gofood: '/logos/gofood.svg',
+    shopeefood: '/logos/shopeefood.svg',
+  };
   const platformColors = {
     grabfood: 'bg-green-100 text-green-700 border-green-200',
     gofood: 'bg-red-100 text-red-700 border-red-200',
@@ -200,14 +205,23 @@
           <!-- Platform -->
           <div>
             <label class="mb-1.5 block text-sm font-medium text-surface-700">Platform</label>
-            <select
-              class="w-full rounded-lg border border-surface-300 bg-white px-3 py-2.5 text-sm text-surface-900 transition-colors focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
-              bind:value={onboard.platform}
-            >
-              <option value="grabfood">GrabFood (GrabMerchant)</option>
-              <option value="gofood">GoFood (GoBiz)</option>
-              <option value="shopeefood">ShopeeFood (Seller Center)</option>
-            </select>
+            <div class="relative">
+              <select
+                class="w-full rounded-lg border border-surface-300 bg-white py-2.5 pl-10 pr-3 text-sm text-surface-900 transition-colors focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                bind:value={onboard.platform}
+              >
+                <option value="grabfood">GrabFood (GrabMerchant)</option>
+                <option value="gofood">GoFood (GoBiz)</option>
+                <option value="shopeefood">ShopeeFood (Seller Center)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <img
+                  src={platformLogos[onboard.platform]}
+                  alt={platformLabels[onboard.platform]}
+                  class="h-5 w-5 object-contain"
+                />
+              </div>
+            </div>
           </div>
 
           <!-- Login Handle -->

@@ -69,7 +69,7 @@
       labels: ['GoFood', 'GrabFood', 'ShopeeFood'],
       datasets: [{
         data: [platformCounts.gofood, platformCounts.grabfood, platformCounts.shopeefood],
-        backgroundColor: ['#059669', '#0070c4', '#ea580c'],
+        backgroundColor: ['#e4121a', '#00b14f', '#ee4d2d'],
         borderWidth: 0,
         hoverOffset: 8,
       }],

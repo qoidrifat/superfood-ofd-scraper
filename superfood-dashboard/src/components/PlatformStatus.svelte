@@ -11,7 +11,8 @@
     {
       name: 'GrabFood',
       logo: 'GF',
-      color: '#0070c4',
+      logoSrc: '/logos/grab.svg',
+      color: '#00b14f',
       bgColor: 'bg-blue-50',
       borderColor: 'border-blue-200',
       publicScraping: {
@@ -33,7 +34,8 @@
     {
       name: 'GoFood',
       logo: 'GF',
-      color: '#059669',
+      logoSrc: '/logos/gofood.svg',
+      color: '#e4121a',
       bgColor: 'bg-emerald-50',
       borderColor: 'border-emerald-200',
       publicScraping: {
@@ -55,7 +57,8 @@
     {
       name: 'ShopeeFood',
       logo: 'SF',
-      color: '#ea580c',
+      logoSrc: '/logos/shopeefood.svg',
+      color: '#ee4d2d',
       bgColor: 'bg-orange-50',
       borderColor: 'border-orange-200',
       publicScraping: {
@@ -119,10 +122,9 @@
         <div class="flex items-start justify-between">
           <div class="flex items-center gap-3">
             <div
-              class="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold text-white shadow-sm"
-              style="background-color: {platform.color}"
+              class="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-surface-200"
             >
-              {platform.logo}
+              <img src={platform.logoSrc} alt="{platform.name}" class="h-full w-full object-contain" />
             </div>
             <div>
               <h4 class="font-semibold text-surface-900">{platform.name}</h4>
