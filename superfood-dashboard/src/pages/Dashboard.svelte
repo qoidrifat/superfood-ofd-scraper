@@ -4,8 +4,17 @@
   import StatCard from '../components/StatCard.svelte';
   import ChartPanel from '../components/ChartPanel.svelte';
   import PlatformStatus from '../components/PlatformStatus.svelte';
+  import ScrapePanel from '../components/ScrapePanel.svelte';
   import { fetchRestaurants, fetchMenus, fetchPromotions } from '../lib/api.js';
   import { apiKey, globalError, showApiKeyModal } from '../lib/stores.js';
+
+  // ── Scrape panel state ────────────────────────────────────────────
+  let scrapeStatus = 'idle';
+  let scrapeProgress = 0;
+  let scrapeFound = 0;
+  let scrapePlatform = 'grabfood';
+  let scrapeCity = 'jakarta';
+  let scrapeStartedAt = null;
 
   // ── State ────────────────────────────────────────────────────────
   let stats = {
@@ -218,6 +227,16 @@
         {/each}
       {/if}
     </div>
+
+    <!-- Scrape Panel (real-time scraping) -->
+    <ScrapePanel
+      bind:scrapeStatus
+      bind:scrapeProgress
+      bind:scrapeFound
+      bind:scrapePlatform
+      bind:scrapeCity
+      bind:scrapeStartedAt
+    />
 
     <!-- Quick Actions -->
     <div class="card">

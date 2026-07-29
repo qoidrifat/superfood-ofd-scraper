@@ -180,3 +180,27 @@ export async function checkMerchantSession(id) {
   });
   return handleResponse(resp);
 }
+
+// ── Scrape Simulation Endpoints ────────────────────────────────────────────────
+
+export async function startScrape(platform = 'grabfood', city = 'jakarta') {
+  const qs = new URLSearchParams({ platform, city });
+  const resp = await fetch(`${API_BASE}/v1/scrape/start?${qs}`, {
+    headers: headers(),
+  });
+  return handleResponse(resp);
+}
+
+export async function getScrapeProgress() {
+  const resp = await fetch(`${API_BASE}/v1/scrape/progress`, {
+    headers: headers(),
+  });
+  return handleResponse(resp);
+}
+
+export async function getScrapeStatus() {
+  const resp = await fetch(`${API_BASE}/v1/scrape/status`, {
+    headers: headers(),
+  });
+  return handleResponse(resp);
+}
