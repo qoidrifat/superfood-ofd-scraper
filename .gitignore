@@ -1,42 +1,89 @@
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
-*.pyc
-.venv/
-.env
+*.py[cod]
+*.pyo
 *.egg-info/
+*.egg
+.venv/
+venv/
+env/
+poetry.lock
+
+# ── Testing & Coverage ────────────────────────────────────────────────────────
 .pytest_cache/
+.coverage
+coverage/
+htmlcov/
 .mypy_cache/
 .ruff_cache/
+test-results/
+playwright-report/
+
+# ── Build Artifacts ────────────────────────────────────────────────────────────
 dist/
 build/
-htmlcov/
-.coverage
-poetry.lock
+*.egg
+*.whl
+*.tar.gz
+
+# ── Environment & Secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+vault/
+
+# ── Node.js ────────────────────────────────────────────────────────────────────
+node_modules/
+.vite/
+npm-debug.log*
+
+# ── IDE & Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+
+# ── OS Files ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs & Debug Output ───────────────────────────────────────────────────────
+*.log
 logs/
 debug_output/
-portfolio-assets/.gif_frames/
-*.log
-mock_server.log
-svelte_dev.log
+tmp/
 
-# Node modules (do not commit)
-node_modules/
-
-# Temp / one-off scripts
-generate_demo_video.py
+# ── Temp / Generated Files ─────────────────────────────────────────────────────
+_finalize.py
+COMMIT_MSG.txt
+*.pid
+*.seed
+*.out
 
 # Vite temp files
 .vite/deps_temp_*/
 
-# OS files
-Thumbs.db
-.DS_Store
-
-# Temp / generated
-tmp/
-_finalize.py
-COMMIT_MSG.txt
-
-# AI-generated audit / positioning reports (keep only human-written docs)
+# ── Generated Reports (AI-assisted audit artifacts, not user-facing docs) ─────
 docs/reports/*.md
-portfolio-assets/MERCHANT_PORTAL_DEMO.md
 portfolio-assets/README.md
+portfolio-assets/MERCHANT_PORTAL_DEMO.md
+
+# ── Old / unused docs screenshots ─────────────────────────────────────────────
+docs/gofood-home.png
+docs/grabfood-home.png
+docs/shopeefood-vn.png
+
+# ── Debug scripts (one-off probes, not part of the application) ───────────────
+scripts/debug_capture.py
+scripts/debug_capture2.py
+scripts/live_probe.py
+scripts/live_probe2.py
+scripts/live_probe3.py
+scripts/grabfood_deep.py
+scripts/generate_demo_video.py
