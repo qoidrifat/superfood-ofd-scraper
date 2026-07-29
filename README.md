@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="docs/img/landing-page.png" alt="SuperFood OFD Scraper — Dashboard" width="800"/>
+<img src="docs/img/landing-page.png" alt="SuperFood OFD Scraper — Dashboard" width="900"/>
 
 **A complete data platform** — not just a scraper. Four-tier acquisition strategy, distributed task queues, time-series storage, REST API, and a modern web dashboard.
 
@@ -103,31 +103,31 @@ poetry run uvicorn superfood.api.main:app --reload
 
 ### Analytics Dashboard
 
-<img src="docs/img/analytics-dashboard.png" alt="Analytics Dashboard" width="700"/>
+<img src="docs/img/analytics-dashboard.png" alt="Analytics Dashboard" width="850"/>
 
 > Reactive stat cards, 3 Chart.js panels (doughnut platform distribution, city bars, rating buckets), platform status matrix, skeleton loading with fade transitions.
 
 ### Data Browser
 
-<img src="docs/img/restaurants-filters.png" alt="Restaurants Data Browser" width="700"/>
+<img src="docs/img/restaurants-filters.png" alt="Restaurants Data Browser" width="850"/>
 
 > Full data table with platform/city/rating filters, search, pagination, and 48 restaurant entries.
 
 ### Results Table
 
-<img src="docs/img/results-table.png" alt="Data Table" width="700"/>
+<img src="docs/img/results-table.png" alt="Data Table" width="850"/>
 
 > Scrolled data view — restaurant names, platform badges, star ratings, review counts, delivery fees, ETA.
 
 ### Mobile Responsive
 
-<img src="docs/img/mobile-dashboard.png" alt="Mobile View" width="200"/>
+<img src="docs/img/mobile-dashboard.png" alt="Mobile View" width="300"/>
 
 > 390×844 viewport — stacked cards, no overflow, preserved readability.
 
 ### Merchant Portal Showcase
 
-<img src="docs/img/merchant-accounts-list.png" alt="Merchant Accounts List" width="700"/>
+<img src="docs/img/merchant-accounts-list.png" alt="Merchant Accounts List" width="850"/>
 
 > Three pre-seeded merchant accounts with session status indicators, platform badges, and TOTP configuration. Green badges indicate active sessions, amber indicates pending login.
 
@@ -135,7 +135,7 @@ poetry run uvicorn superfood.api.main:app --reload
 
 | | | |
 |---|---|---|
-| <img src="docs/img/merchant-onboard-form.png" alt="Onboarding Form" width="340"/> | <img src="docs/img/merchant-form-filled.png" alt="Form Filled" width="340"/> | <img src="docs/img/merchant-login-result.png" alt="Login Success" width="340"/> |
+| <img src="docs/img/merchant-onboard-form.png" alt="Onboarding Form" width="400"/> | <img src="docs/img/merchant-form-filled.png" alt="Form Filled" width="400"/> | <img src="docs/img/merchant-login-result.png" alt="Login Success" width="400"/> |
 | **Register** — Self-serve form with restaurant selector, platform picker, credential fields, and optional TOTP (2FA) configuration. | **Fill** — Credentials encrypted at rest via Fernet vault. TOTP seed stored for automated 2FA during session refresh. | **Login** — One-click triggers portal authentication. Session state updates in real-time with success toast. |
 
 The merchant portal flow is fully automated end-to-end:
