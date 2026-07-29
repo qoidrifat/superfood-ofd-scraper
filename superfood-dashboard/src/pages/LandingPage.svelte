@@ -302,10 +302,8 @@
         <p class="text-sm font-semibold uppercase tracking-wider text-surface-400">Supported Platforms</p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-6">
           {#each platforms as platform}
-            <div class="flex items-center justify-center rounded-2xl border {platform.border} bg-white px-12 py-5 shadow-card transition-all duration-200 hover:shadow-card-hover">
-              <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-white p-2">
-                <img src={platform.logo} alt="{platform.name}" class="h-full w-full object-contain" on:error={(e) => e.target.style.display='none'} />
-              </div>
+            <div class="flex h-28 w-56 items-center justify-center rounded-2xl border {platform.border} bg-white p-4 shadow-card transition-all duration-200 hover:shadow-card-hover">
+              <img src={platform.logo} alt="{platform.name}" class="h-full w-full object-contain" on:error={(e) => e.target.style.display='none'} />
             </div>
           {/each}
         </div>
