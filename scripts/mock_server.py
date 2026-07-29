@@ -544,7 +544,77 @@ _scrape_progress: dict = {
     "found": 0,
     "status": "idle",
     "started_at": None,
+    "merchant_ids": [],
 }
+
+
+def _generate_scraped_merchants(platform: str, city: str, count: int) -> list[int]:
+    """Generate real restaurant entries for the scraped platform + city."""
+    global _next_id
+    ids = []
+    prefix = {"gofood": "GF", "grabfood": "GR", "shopeefood": "SF"}.get(platform, "XX")
+    for i in range(count):
+        name_idx = (_next_id + i) % len(RESTAURANT_NAMES)
+        name = RESTAURANT_NAMES[name_idx]
+        if name_idx >= len(RESTAURANT_NAMES) - 3:
+            name = f"{name} {randint(2, 10)}"
+        rid = f"ID{prefix}{uuid.uuid4().hex[:10].upper()}"
+        rating = round(uniform(3.0, 5.0), 1)
+        reviews = randint(20, 3000)
+        fee = randint(2, 15) * 1000
+        delivery_time = f"{randint(15, 60)}-{randint(65, 120)}"
+        cats = ", ".join(choice(CATEGORIES) for _ in range(randint(1, 3)))
+        lat = -6.2 + uniform(-0.5, 0.5)
+        lng = 106.8 + uniform(-0.5, 0.5)
+
+        restaurant = {
+            "id": _next_id,
+            "platform": platform,
+            "restaurant_id": rid,
+            "restaurant_name": name,
+            "city": city,
+            "location_lat": round(lat, 4),
+            "location_lng": round(lng, 4),
+            "category": cats,
+            "rating": rating,
+            "total_reviews": reviews,
+            "delivery_fee": f"{fee:.2f}",
+            "estimated_delivery_time": delivery_time,
+            "url": f"https://food.example.com/{rid}",
+            "first_seen_at": datetime.now(UTC).isoformat(),
+            "last_seen_at": datetime.now(UTC).isoformat(),
+            "_scraped": True,
+        }
+        _restaurants.append(restaurant)
+
+        # Generate menus
+        for _ in range(randint(5, 12)):
+            food_name, base_price = choice(FOOD_ITEMS)
+            price = max(5000, base_price + randint(-5, 10) * 1000)
+            is_promo = random() < 0.15
+            discount = None
+            final_price = price
+            if is_promo:
+                disc_pct = randint(10, 40)
+                discount = round(price * disc_pct / 100)
+                final_price = price - discount
+            _menus.append({
+                "id": len(_menus) + 1,
+                "restaurant_fk": _next_id,
+                "menu_category": choice(MENU_CATEGORIES),
+                "menu_name": food_name,
+                "price": f"{price:.2f}",
+                "discount": f"{discount:.2f}" if discount else None,
+                "final_price": f"{final_price:.2f}",
+                "is_bestseller": random() < 0.1,
+                "is_promo": is_promo,
+                "image_url": None,
+                "scraped_at": datetime.now(UTC).isoformat(),
+            })
+
+        ids.append(_next_id)
+        _next_id += 1
+    return ids
 
 
 @app.get("/v1/scrape/start")
@@ -558,24 +628,34 @@ def start_scrape(platform: str = "grabfood", city: str = "jakarta"):
         "found": 0,
         "status": "running",
         "started_at": datetime.now(UTC).isoformat(),
+        "merchant_ids": [],
     }
     return {"status": "scraping_started", "platform": platform, "city": city}
 
 
 @app.get("/v1/scrape/progress")
 def get_scrape_progress():
-    global _scrape_progress
+    global _scrape_progress, _next_id
     if not _scrape_progress["running"]:
         return {"running": False, "status": "idle", "progress": 0, "found": 0}
     # Advance progress simulation
     p = _scrape_progress["progress"] + randint(5, 15)
     if p >= 100:
+        found = randint(20, 80)
+        # Generate REAL restaurant entries with correct platform + city
+        merchant_ids = _generate_scraped_merchants(
+            platform=_scrape_progress["platform"],
+            city=_scrape_progress["city"],
+            count=found,
+        )
         _scrape_progress.update({
             "running": False,
             "progress": 100,
-            "found": randint(20, 80),
+            "found": found,
             "status": "completed",
+            "merchant_ids": merchant_ids,
         })
+        print(f"\n  SCRAPE COMPLETED: {found} merchants added to {_scrape_progress['platform']}/{_scrape_progress['city']}", flush=True)
     else:
         _scrape_progress.update({
             "progress": min(p, 99),

@@ -1,4 +1,7 @@
-"""Single-shot capture of GrabFood Jakarta listing — saves the full JSON bodies."""
+"""Single-shot capture of GrabFood Jakarta listing — saves the full JSON bodies.
+
+Supports proxy from .env (PROXY_POOL_URL).
+"""
 from __future__ import annotations
 
 import asyncio
@@ -10,15 +13,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from playwright.async_api import async_playwright  # noqa: E402
+from superfood.utils.config import get_settings  # noqa: E402
+
 
 OUT = Path("/tmp/grabfood-capture")
 OUT.mkdir(exist_ok=True)
 
 
 async def main() -> None:
+    settings = get_settings()
     api_pat = re.compile(r"/foodweb/(guest/)?v\d+", re.I)
+
+    launch_kwargs = {"headless": True}
+    if settings.proxy_pool_url:
+        launch_kwargs["proxy"] = {"server": settings.proxy_pool_url}
+        print(f"Proxy: {settings.proxy_pool_url[:60]}...", flush=True)
+    else:
+        print("No proxy configured — using direct connection", flush=True)
+
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(headless=True)
+        browser = await pw.chromium.launch(**launch_kwargs)
         ctx = await browser.new_context(
             user_agent=(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
