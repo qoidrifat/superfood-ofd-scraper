@@ -3,7 +3,7 @@
   import DataTable from '../components/DataTable.svelte';
   import Pagination from '../components/Pagination.svelte';
   import { fetchRestaurants, fetchRestaurantDetail } from '../lib/api.js';
-  import { apiKey, globalError, addToast } from '../lib/stores.js';
+  import { apiKey, globalError, addToast, scrapeFilter } from '../lib/stores.js';
 
   let rows = [];
   let loading = true;
@@ -77,6 +77,12 @@
   ];
 
   onMount(() => {
+    // Auto-apply scrape filter from ScrapePanel if set
+    if ($scrapeFilter) {
+      filterPlatform = $scrapeFilter.platform || '';
+      filterCity = $scrapeFilter.city || '';
+      scrapeFilter.set(null); // clear after applying
+    }
     if ($apiKey) loadData();
   });
 </script>

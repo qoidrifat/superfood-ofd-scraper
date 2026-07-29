@@ -47,3 +47,6 @@ export function addToast(message, type = 'success') {
 export function clearError() {
   globalError.set(null);
 }
+
+/** Scrape filter — set by ScrapePanel when user clicks "View Results" */
+export const scrapeFilter = writable(null);

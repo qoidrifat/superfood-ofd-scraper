@@ -1,6 +1,7 @@
 <script>
   import { onDestroy } from 'svelte';
   import { startScrape, getScrapeProgress } from '../lib/api.js';
+  import { scrapeFilter } from '../lib/stores.js';
 
   export let scrapeStatus = 'idle'; // idle | running | completed | error
   export let scrapeProgress = 0;
@@ -188,7 +189,7 @@
         <p class="text-xs text-surface-500">Merchants Found</p>
       </div>
       <div class="text-center">
-        <p class="text-lg font-semibold text-surface-900">{scrapeCity}</p>
+        <p class="text-lg font-semibold text-surface-900 capitalize">{scrapeCity}</p>
         <p class="text-xs text-surface-500">City</p>
       </div>
       <div class="text-center">
@@ -196,6 +197,20 @@
         <p class="text-xs text-surface-500">Platform</p>
       </div>
     </div>
+
+    <!-- View Results button -->
+    <button
+      class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-700 hover:shadow-md active:scale-[0.97]"
+      on:click={() => {
+        $scrapeFilter = { platform: scrapePlatform, city: scrapeCity };
+        window.location.hash = '#/restaurants';
+      }}
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+      View Results — {scrapePlatform} in {scrapeCity}
+    </button>
   {/if}
 
   <!-- Error detail -->
