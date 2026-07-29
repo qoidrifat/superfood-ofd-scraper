@@ -159,9 +159,9 @@
   ];
 
   const platforms = [
-    { name: 'GoFood', logo: '/logos/gofood.svg', bg: 'bg-white', border: 'border-red-100' },
-    { name: 'GrabFood', logo: '/logos/grab.svg', bg: 'bg-white', border: 'border-green-100' },
-    { name: 'ShopeeFood', logo: '/logos/shopeefood.svg', bg: 'bg-white', border: 'border-orange-100' },
+    { name: 'GoFood', logo: '/logos/gofood.svg', border: 'border-red-100' },
+    { name: 'GrabFood', logo: '/logos/grab.svg', border: 'border-green-100' },
+    { name: 'ShopeeFood', logo: '/logos/shopeefood.svg', border: 'border-orange-100' },
   ];
 </script>
 
@@ -304,7 +304,7 @@
           {#each platforms as platform}
             <div class="flex items-center gap-4 rounded-2xl border {platform.border} bg-white px-6 py-4 shadow-card transition-all duration-200 hover:shadow-card-hover">
               <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2">
-                <img src={platform.logo} alt="{platform.name}" class="h-full w-full object-contain" />
+                <img src={platform.logo} alt="{platform.name}" class="h-full w-full object-contain" on:error={(e) => e.target.style.display='none'} />
               </div>
               <div>
                 <h3 class="text-base font-semibold text-surface-900">{platform.name}</h3>

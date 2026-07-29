@@ -124,7 +124,7 @@
             <div
               class="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm ring-1 ring-surface-200"
             >
-              <img src={platform.logoSrc} alt="{platform.name}" class="h-full w-full object-contain" />
+              <img src={platform.logoSrc} alt="{platform.name}" class="h-full w-full object-contain" on:error={(e) => e.target.style.display='none'} />
             </div>
             <div>
               <h4 class="font-semibold text-surface-900">{platform.name}</h4>

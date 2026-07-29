@@ -219,6 +219,7 @@
                   src={platformLogos[onboard.platform]}
                   alt={platformLabels[onboard.platform]}
                   class="h-5 w-5 object-contain"
+                  on:error={(e) => e.target.style.display='none'}
                 />
               </div>
             </div>
