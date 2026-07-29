@@ -161,7 +161,7 @@
   const platforms = [
     { name: 'GoFood', logo: '/logos/gofood.svg', border: 'border-red-100' },
     { name: 'GrabFood', logo: '/logos/grab.svg', border: 'border-green-100' },
-    { name: 'ShopeeFood', logo: '/logos/shopeefood.svg', border: 'border-orange-100' },
+    { name: 'ShopeeFood', logo: '/logos/shopeefood.png', border: 'border-orange-100' },
   ];
 </script>
 

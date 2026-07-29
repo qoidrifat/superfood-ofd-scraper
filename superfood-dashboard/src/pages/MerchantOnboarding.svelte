@@ -139,7 +139,7 @@
   const platformLogos = {
     grabfood: '/logos/grab.svg',
     gofood: '/logos/gofood.svg',
-    shopeefood: '/logos/shopeefood.svg',
+    shopeefood: '/logos/shopeefood.png',
   };
   const platformColors = {
     grabfood: 'bg-green-100 text-green-700 border-green-200',

@@ -57,7 +57,7 @@
     {
       name: 'ShopeeFood',
       logo: 'SF',
-      logoSrc: '/logos/shopeefood.svg',
+      logoSrc: '/logos/shopeefood.png',
       color: '#ee4d2d',
       bgColor: 'bg-orange-50',
       borderColor: 'border-orange-200',
